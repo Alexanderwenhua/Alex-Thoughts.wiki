@@ -12,6 +12,8 @@ CN102833155B    [在二层单板上实现三层通信的方法及装置](https:/
 
 CN105487939A    [一种闪存文件的数据恢复方法和装置](https://patents.google.com/patent/CN105487939A/zh?inventor=%E4%B9%88%E7%88%B1%E5%88%A9&oq=%E4%B9%88%E7%88%B1%E5%88%A9)
 
+WO2016054899A1  [Flash file data recovery method and apparatus, and computer storage medium](https://patents.google.com/patent/WO2016054899A1/en?q=jffs2&oq=+jffs2)
+
 WO2018176804A1    [数据的写入方法及装置](https://patents.google.com/patent/WO2018176804A1/zh?inventor=%E4%B9%88%E7%88%B1%E5%88%A9&oq=%E4%B9%88%E7%88%B1%E5%88%A9)
 
 CN106844177A    [Linux日志管理方法、装置和系统](https://patents.google.com/patent/CN106844177A/zh?inventor=%E5%B9%BA%E7%88%B1%E5%88%A9&oq=%E5%B9%BA%E7%88%B1%E5%88%A9)
