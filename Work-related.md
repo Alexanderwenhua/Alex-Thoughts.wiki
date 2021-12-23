@@ -4,7 +4,7 @@ If any law issue， connect to me， I will modify this；
 # 学习总结
 [一些我认为可以公开的学习总结](https://github.com/Alexanderwenhua/Alex-Thoughts)
 
-# patent
+# Patents
 
 CN102833155B    [在二层单板上实现三层通信的方法及装置](https://patents.google.com/patent/CN102833155B/zh?oq=%E4%B9%88%E7%88%B1%E5%88%A9)
 
