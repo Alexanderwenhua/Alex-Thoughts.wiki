@@ -27,5 +27,7 @@ US11119919B2    [Method and apparatus with improved speed in data write-in](http
 2021060020CN-PA21014855  一种服务器上带外通过USB访问带内日志的技术    not public yet
 
 # patches and mailist
-[patches](https://patchwork.kernel.org/bundle/AiliYao/MyPatch/?state=%2A&archive=both)
-[mailist](https://lore.kernel.org/all/?q=yaoaili)
+
+[https://patchwork.kernel.org/bundle/AiliYao/MyPatch/?state=%2A&archive=both](https://patchwork.kernel.org/bundle/AiliYao/MyPatch/?state=%2A&archive=both)
+
+[https://lore.kernel.org/all/?q=yaoaili](https://lore.kernel.org/all/?q=yaoaili)
