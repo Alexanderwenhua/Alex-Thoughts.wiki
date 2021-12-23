@@ -9,5 +9,8 @@ CN106844177A    [Linux日志管理方法、装置和系统](https://patents.goog
 US11119919B2    [Method and apparatus with improved speed in data write-in](https://patents.google.com/patent/US11119919B2/en?q=yaoaili&oq=yaoaili)
 
 2021060019CN-PA21014854  日志的访问方法、装置及服务器    not public yet
+
 2021060018CN-PA21014853  一种PCIe设备功能切换技术       not public yet
+
 2021060020CN-PA21014855  一种服务器上带外通过USB访问带内日志的技术    not public yet
+
