@@ -10,7 +10,7 @@ My focus is always on technique and Code.
 I am one straightforward and honest person, easy to deal with if all is under my bottom line;
 I believe in and insist GOD exists， and I think I am partially one Christian；
 
-I have one ideal to change the world with my limited knowleage and technique skill，I need a proper professional direction which be unanimous with my interest and meanwhile satisfy the company need；
+I have one ideal to change the world with my limited knowleage and technique skill，I need a proper professional direction which be unanimous with my interest and meanwhile satisfy the company needs；
 
 # **Recent Study and Work Records**
 [Some Docs I think it's OK to be public]
