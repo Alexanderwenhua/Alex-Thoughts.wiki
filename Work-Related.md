@@ -12,7 +12,7 @@ I believe and insist GOD exists， and I think I am partially one Christian；
 
 I have one ideal to change the world with my limited knowleage and technique skill，I need a proper Professional direction which be Unanimous with my interest and meanwhile satisfy the company need；
 
-# **Study and Work Records**
+# **Recent Study and Work Records**
 [Some Docs I think it's OK to be public]
 
 * [AMD RAS](https://github.com/Alexanderwenhua/Alex-Thoughts/blob/main/AMD%20Milan%20RAS%20V1.pdf)
