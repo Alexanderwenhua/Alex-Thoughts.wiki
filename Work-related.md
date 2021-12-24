@@ -3,8 +3,8 @@
 All docs I uploaded here are written by me as a record in the study and work， All material and conclusion listed here are from open material，open source code，I think it can be public， and some real data is deleted；
 If any law issue， connect to me， I will modify this；
 
-# **学习总结**
-[一些我认为可以公开的学习总结]
+# **Study and Work Record**
+[Some Doc I think it's OK to be public]
 
 * [AMD RAS](https://github.com/Alexanderwenhua/Alex-Thoughts/blob/main/AMD%20Milan%20RAS%20V1.pdf)
 
