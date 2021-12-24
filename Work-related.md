@@ -4,7 +4,7 @@ All docs I uploaded here are written by me as a record in the study and work， 
 If any law issue，Please connect to me， I will modify this；
 
 # **Self-evaluation**
-I have been worked for 15 years，And always be in the frontline of coding and issue debug as an engineer。
+I have been worked for 15 years，And always be in the frontline of coding and issue debugging as an engineer。
 My focus is always on technique and Code. 
 
 I am one straightforward and honest person, I am easy to deal with if all is under my bottom line;
