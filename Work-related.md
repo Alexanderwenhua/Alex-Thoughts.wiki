@@ -4,7 +4,7 @@ All docs I uploaded here are written by me as a record in the study and work， 
 If any law issue， connect to me， I will modify this；
 
 # **Study and Work Record**
-[Some Doc I think it's OK to be public]
+[Some Docs I think it's OK to be public]
 
 * [AMD RAS](https://github.com/Alexanderwenhua/Alex-Thoughts/blob/main/AMD%20Milan%20RAS%20V1.pdf)
 
