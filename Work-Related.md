@@ -15,8 +15,6 @@ I have one ideal to change the world with my limited knowleage and technique ski
 # **Recent Study and Work Records**
 [Some Docs I think it's OK to be public]
 
-* [AMD RAS](https://github.com/Alexanderwenhua/Alex-Thoughts/blob/main/AMD%20Milan%20RAS%20V1.pdf)
-
 * [Apic Virtualization：Fastpaths for most common exit-reasons](https://github.com/Alexanderwenhua/Alex-Thoughts/blob/main/Apic%20Virtualization%EF%BC%9AFastpaths%20for%20most%20common%20exit-reasons-v1.pdf)
 
 * [RAS-MCA Recovery](https://github.com/Alexanderwenhua/Alex-Thoughts/blob/main/RAS-MCA%20Recovery_V1.pdf)
