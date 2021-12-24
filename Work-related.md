@@ -62,3 +62,5 @@ If any law issue，Please connect to me， I will modify this；
 
 10. [sched/isolation: delete redundant housekeeping_overridden check](https://lore.kernel.org/all/20211123154535.48be4399@gmail.com/)
 
+# **RAS Paper**
+[A Memory RAS System Design and Engineering Practice in High Temperature Ambient Data Center](https://ieeexplore.ieee.org/document/9190253)
