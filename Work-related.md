@@ -1,4 +1,4 @@
-# Declaration
+**# Declaration**
 
 All docs I uploaded to here are written by me as a record in the study and work， All material and conclusion listed here are from open material，open source code，I think it can be public， and some real data is deleted；
 If any law issue， connect to me， I will modify this；
@@ -18,7 +18,7 @@ If any law issue， connect to me， I will modify this；
 
 * [rdtscp](https://github.com/Alexanderwenhua/Alex-Thoughts/blob/main/rdtscp_v1.pdf)
 
-# Patents
+**# Patents**
 
 * CN102833155B    [在二层单板上实现三层通信的方法及装置](https://patents.google.com/patent/CN102833155B/zh?oq=%E4%B9%88%E7%88%B1%E5%88%A9)
 
@@ -38,9 +38,10 @@ If any law issue， connect to me， I will modify this；
 
 * 2021060020CN-PA21014855  一种服务器上带外通过USB访问带内日志的技术    not public yet
 
-# Patches and Mailist
+**# Patches and Mailist**
 
-* [https://patchwork.kernel.org/bundle/AiliYao/MyPatch/?state=%2A&archive=both](https://patchwork.kernel.org/bundle/AiliYao/MyPatch/?state=%2A&archive=both)
+* [Patches I submitted](https://patchwork.kernel.org/bundle/AiliYao/MyPatch/?state=%2A&archive=both)
+* [Mailist contents](https://lore.kernel.org/all/?q=yaoaili)
 
 1. [Fix incorrect compound page flags store](https://patchwork.kernel.org/project/linux-mm/patch/de0ad1d3c5ce4bb8820e93a1c6b5aa82@kingsoft.com/)
 
@@ -62,4 +63,3 @@ If any law issue， connect to me， I will modify this；
 
 10. [sched/isolation: delete redundant housekeeping_overridden check](https://lore.kernel.org/all/20211123154535.48be4399@gmail.com/)
 
-* [https://lore.kernel.org/all/?q=yaoaili](https://lore.kernel.org/all/?q=yaoaili)
