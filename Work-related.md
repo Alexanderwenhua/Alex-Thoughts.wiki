@@ -40,7 +40,6 @@ If any law issue， connect to me， I will modify this；
 
 # **Patches and Mailist**
 
-* [Patches I submitted](https://patchwork.kernel.org/bundle/AiliYao/MyPatch/?state=%2A&archive=both)
 * [Mailist contents](https://lore.kernel.org/all/?q=yaoaili)
 
 1. [Fix incorrect compound page flags store](https://patchwork.kernel.org/project/linux-mm/patch/de0ad1d3c5ce4bb8820e93a1c6b5aa82@kingsoft.com/)
