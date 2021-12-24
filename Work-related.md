@@ -3,6 +3,12 @@
 All docs I uploaded here are written by me as a record in the study and work， All material and conclusion listed here are from open material，open source code，upstream mailist, I think it can be public， and some real data is deleted；
 If any law issue，Please connect to me， I will modify this；
 
+# **Self-evaluation**
+I have been worked for 15 years，And always be in the frontline of coding and issue debug as an engineer。
+My focus is always on technique and Code, I am one straightforward person;
+I have one ideal to change the world with my knowleage and technique skill，I need a proper Professional direction to fulfill my interest
+and meanwhile satisfy the company need；
+
 # **Study and Work Records**
 [Some Docs I think it's OK to be public]
 
