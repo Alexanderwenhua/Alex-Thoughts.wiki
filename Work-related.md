@@ -1,6 +1,6 @@
 # **Declaration**
 
-All docs I uploaded to here are written by me as a record in the study and work， All material and conclusion listed here are from open material，open source code，I think it can be public， and some real data is deleted；
+All docs I uploaded here are written by me as a record in the study and work， All material and conclusion listed here are from open material，open source code，I think it can be public， and some real data is deleted；
 If any law issue， connect to me， I will modify this；
 
 # **学习总结**
