@@ -7,7 +7,7 @@ If any law issue，Please connect to me， I will modify this；
 I have been worked for 15 years，Always be in the frontline of coding and issue debugging as an engineer。
 My focus is always on technique and Code. 
 
-I am one straightforward and honest person, easy to deal with if all is under my bottom line;
+I am one straightforward and honest person, easy to deal with if all is above my bottom line;
 I believe in and insist GOD exists， and I think I am partially one Christian；
 
 I have one ideal to change the world with my limited knowleage and technique skill，I need a proper professional direction which be unanimous with my interest and meanwhile satisfy the company needs；
