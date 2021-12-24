@@ -8,7 +8,7 @@ I have been worked for 15 years，Always be in the frontline of coding and issue
 My focus is always on technique and Code. 
 
 I am one straightforward and honest person, easy to deal with if all is under my bottom line;
-I believe and insist GOD exists， and I think I am partially one Christian；
+I believe in and insist GOD exists， and I think I am partially one Christian；
 
 I have one ideal to change the world with my limited knowleage and technique skill，I need a proper Professional direction which be Unanimous with my interest and meanwhile satisfy the company need；
 
