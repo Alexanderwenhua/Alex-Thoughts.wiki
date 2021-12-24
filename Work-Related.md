@@ -45,7 +45,7 @@ I have one ideal to change the world with my limited knowleage and technique ski
 
 * 2021060020CN-PA21014855  一种服务器上带外通过USB访问带内日志的技术    not public yet
 
-# **Patches and Mailist**
+# **Patches(include unmerged)and Mailist**
 
 * [Mailist contents](https://lore.kernel.org/all/?q=yaoaili)
 
