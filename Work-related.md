@@ -1,9 +1,9 @@
 # **Declaration**
 
 All docs I uploaded here are written by me as a record in the study and work， All material and conclusion listed here are from open material，open source code，I think it can be public， and some real data is deleted；
-If any law issue， connect to me， I will modify this；
+If any law issue，Please connect to me， I will modify this；
 
-# **Study and Work Record**
+# **Study and Work Records**
 [Some Docs I think it's OK to be public]
 
 * [AMD RAS](https://github.com/Alexanderwenhua/Alex-Thoughts/blob/main/AMD%20Milan%20RAS%20V1.pdf)
