@@ -41,5 +41,22 @@ If any law issue， connect to me， I will modify this；
 # Patches and Mailist
 
 * [https://patchwork.kernel.org/bundle/AiliYao/MyPatch/?state=%2A&archive=both](https://patchwork.kernel.org/bundle/AiliYao/MyPatch/?state=%2A&archive=both)
+* [Fix incorrect compound page flags store](https://patchwork.kernel.org/project/linux-mm/patch/de0ad1d3c5ce4bb8820e93a1c6b5aa82@kingsoft.com/)
+
+[ACPI, APEI, Fix incorrect return value of apei_map_generic_address](https://patchwork.kernel.org/project/linux-acpi/patch/20201102023332.7638-1-yaoaili126@163.com/)
+
+[Dump cper error table in mce_panic](https://lore.kernel.org/linux-edac/202011041829.KUaqiCq1-lkp@intel.com/T/)
+
+[mm,hwpoison: Send SIGBUS to PF_MCE_EARLY processes on action required events](https://patchwork.kernel.org/project/linux-mm/patch/20210122132424.313c8f5f.yaoaili@kingsoft.com/)
+
+[x86/fault: Send a SIGBUS to user process always for hwpoison page access](https://patchwork.kernel.org/project/linux-mm/patch/20210205170135.22f771a2@alex-virtual-machine/)
+
+[mm/gup: check page posion status for coredump](https://lore.kernel.org/linux-mm/20210406104123.451ee3c3@alex-virtual-machine/)
+
+[mm,hwpoison: return -EBUSY when page already poisoned](https://lore.kernel.org/linux-mm/20210224151619.67c29731@alex-virtual-machine/)
+
+[KVM: LAPIC: Per vCPU control over kvm_can_post_timer_interrupt](https://lore.kernel.org/lkml/20211208113609.483d5f1a@gmail.com/T/)
+
+[sched/isolation: delete redundant housekeeping_overridden check](https://lore.kernel.org/all/20211123154535.48be4399@gmail.com/)
 
 * [https://lore.kernel.org/all/?q=yaoaili](https://lore.kernel.org/all/?q=yaoaili)
