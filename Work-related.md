@@ -6,6 +6,18 @@ If any law issue， connect to me， I will modify this；
 # 学习总结
 [一些我认为可以公开的学习总结](https://github.com/Alexanderwenhua/Alex-Thoughts)
 
+[AMD RAS](https://github.com/Alexanderwenhua/Alex-Thoughts/blob/main/AMD%20Milan%20RAS%20V1.pdf)
+
+[Apic Virtualization：Fastpaths for most common exit-reasons](https://github.com/Alexanderwenhua/Alex-Thoughts/blob/main/Apic%20Virtualization%EF%BC%9AFastpaths%20for%20most%20common%20exit-reasons-v1.pdf)
+
+[RAS-MCA Recovery](https://github.com/Alexanderwenhua/Alex-Thoughts/blob/main/RAS-MCA%20Recovery_V1.pdf)
+
+[Dedicated vCPU Guest，Overcommit cpu-pm Feature Test](https://github.com/Alexanderwenhua/Alex-Thoughts/blob/main/Dedicated%20vCPU%20Guest%EF%BC%8COvercommit%20cpu-pm%20Feature%20Test%20Results_v1.pdf)
+
+[qemu kvm study](https://github.com/Alexanderwenhua/Alex-Thoughts/blob/main/qemu%20kvm%20study.pdf)
+
+[rdtscp](https://github.com/Alexanderwenhua/Alex-Thoughts/blob/main/rdtscp_v1.pdf)
+
 # Patents
 
 CN102833155B    [在二层单板上实现三层通信的方法及装置](https://patents.google.com/patent/CN102833155B/zh?oq=%E4%B9%88%E7%88%B1%E5%88%A9)
