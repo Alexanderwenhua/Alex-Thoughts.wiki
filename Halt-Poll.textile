@@ -1,5 +1,5 @@
 1. 
-=vcpu_run {
+vcpu_run {
 	for (;;) {
 		if (kvm_vcpu_running(vcpu)) {
 			r = vcpu_enter_guest(vcpu);    exit from non-root with reason EXIT_REASON_HLT;
