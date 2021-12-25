@@ -5,7 +5,7 @@ If any law issue，Please connect to me， I will modify this；
 
 # **Self-evaluation**
 I have been worked for 15 years，Always be in the frontline of coding and issue debugging as an engineer。
-My focus is always on technique and Code. 
+My focus is always technique and Code. 
 
 I am one straightforward and honest person, easy to deal with;
 I believe in and insist GOD exists， and I think I am partially one Christian；
