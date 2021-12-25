@@ -78,4 +78,21 @@ static inline int vcpu_block(struct kvm *kvm, struct kvm_vcpu *vcpu)
 	}
 ```
 
-## Guest halt poll
+## 3.Guest halt poll
+
+一个电源idle策略，cpuidle-haltpoll;
+默认情况下，guest都是关闭通常的idle策略，比如acpi cstate， intel cstate；而其采用默认的策略，也就是non，这个策略就是执行halt进行休眠，然后会触发上述haltpoll的
+场景
+
+```
+static int default_enter_idle(struct cpuidle_device *dev,
+			      struct cpuidle_driver *drv, int index)
+{
+	if (current_clr_polling_and_test()) {
+		local_irq_enable();
+		return index;
+	}
+	default_idle();
+	return index;
+}
+```
