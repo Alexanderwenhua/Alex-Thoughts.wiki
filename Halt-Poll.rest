@@ -15,9 +15,9 @@ int kvm_emulate_halt(struct kvm_vcpu *vcpu)
 	return kvm_vcpu_halt(vcpu) && ret;
 }
 
-This should return TRUE and vcpu->arch.mp_state = KVM_MP_STATE_HALTED;
+/* This should return TRUE and vcpu->arch.mp_state = KVM_MP_STATE_HALTED; */
 
-Then vcpu_run goes into another loop,kvm_vcpu_running evalute false, and call vcpu_block();
+/* Then vcpu_run goes into another loop,kvm_vcpu_running evalute false, and call vcpu_block(); */
 
 static inline int vcpu_block(struct kvm *kvm, struct kvm_vcpu *vcpu)
 {
