@@ -53,3 +53,25 @@ static inline int vcpu_block(struct kvm *kvm, struct kvm_vcpu *vcpu)
 }
 ```
 ## 2. halt poll time shrink
+
+```
+	if (!kvm_arch_no_poll(vcpu)) {
+		if (!vcpu_valid_wakeup(vcpu)) {
+			shrink_halt_poll_ns(vcpu);
+		} else if (vcpu->kvm->max_halt_poll_ns) {  // this is a valid wakeup,
+			//block_ns: the time this successful poll lasts;
+			//vcpu->halt_poll_ns: current interval setting;
+			//No need to change interval;
+			if (block_ns <= vcpu->halt_poll_ns)  
+				;
+			/* we had a long block, shrink polling */
+			else if (vcpu->halt_poll_ns &&
+					block_ns > vcpu->kvm->max_halt_poll_ns)
+				shrink_halt_poll_ns(vcpu);
+			/* we had a short halt and our poll time is too small */
+			else if (vcpu->halt_poll_ns < vcpu->kvm->max_halt_poll_ns &&
+					block_ns < vcpu->kvm->max_halt_poll_ns)
+				grow_halt_poll_ns(vcpu);
+		} 
+	}
+```
