@@ -77,3 +77,5 @@ static inline int vcpu_block(struct kvm *kvm, struct kvm_vcpu *vcpu)
 		} 
 	}
 ```
+
+## Guest halt poll
