@@ -6,9 +6,9 @@ vcpu_run {
 		} else {
 			r = vcpu_block(kvm, vcpu);
 		}
-}=
+}
 
-=int kvm_emulate_halt(struct kvm_vcpu *vcpu)
+int kvm_emulate_halt(struct kvm_vcpu *vcpu)
 {
 	int ret = kvm_skip_emulated_instruction(vcpu);
 	/*
@@ -17,7 +17,7 @@ vcpu_run {
 	 */
 	return kvm_vcpu_halt(vcpu) && ret;
 }
-=
+
 This should return TRUE and vcpu->arch.mp_state = KVM_MP_STATE_HALTED;
 
 Then vcpu_run goes into another loop and call vcpu_block();
