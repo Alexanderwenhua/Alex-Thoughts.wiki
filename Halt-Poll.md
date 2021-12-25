@@ -1,4 +1,5 @@
 1. 
+```
 vcpu_run {
 	for (;;) {
 		if (kvm_vcpu_running(vcpu)) {
@@ -14,11 +15,11 @@ int kvm_emulate_halt(struct kvm_vcpu *vcpu)
 	int ret = kvm_skip_emulated_instruction(vcpu);
 	return kvm_vcpu_halt(vcpu) && ret;
 }
-
+```
 /* This should return TRUE and vcpu->arch.mp_state = KVM_MP_STATE_HALTED; */
 
 /* Then vcpu_run goes into another loop,kvm_vcpu_running evalute false, and call vcpu_block(); */
-
+```
 static inline int vcpu_block(struct kvm *kvm, struct kvm_vcpu *vcpu)
 {
 	if (TRUE in halt case) {
@@ -46,4 +47,4 @@ static inline int vcpu_block(struct kvm *kvm, struct kvm_vcpu *vcpu)
 	}
 	return 1;
 }
-
+```
