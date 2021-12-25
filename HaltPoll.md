@@ -101,11 +101,15 @@ static void do_idle(void)
 				call_cpuidle(drv, dev, next_state);
 				}  else {
 				//通常的idle模式，cpuidle-haltpoll 会走到这里
+				// 首次poll，next_state将会是0，如果在poll的时间间隔内未发生事件，next_state将会是1
 				next_state = cpuidle_select(drv, dev, &stop_tick);
 				entered_state = call_cpuidle(drv, dev, next_state) {
+					//如果next_state 是0 
 					cpuidle_enter_state - enter the state and update stats；
 					target_state->enter(dev, drv, index);
 					state->enter = poll_idle;
+					//如果next_state 是1
+					default_enter_idle->执行halt执行，vm-exit；
 					}
 				}
 			}
@@ -122,6 +126,8 @@ static int __cpuidle poll_idle(struct cpuidle_device *dev, struct cpuidle_driver
 
 			loop_count = 0;
 			if (local_clock() - time_start > limit) {
+				//haltpoll等待的时间内，预期的事件未发生，函数将返回，并进行下一次idle循环；
+				//dev->poll_time_limit = true 将会是下一次idle poll的next_state状态未1，执行halt
 				dev->poll_time_limit = true;
 				break;
 			}
