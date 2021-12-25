@@ -85,6 +85,32 @@ static inline int vcpu_block(struct kvm *kvm, struct kvm_vcpu *vcpu)
 场景
 
 ```
+
+static void do_idle(void)
+{
+		if (cpu_idle_force_poll || tick_check_broadcast_expired()) {
+			tick_nohz_idle_restart_tick();
+			//nohlt parameter， no halt instruction will be executed
+			cpu_idle_poll();
+		} else {
+			//cpuidle-haltpoll 会走到这里
+			cpuidle_idle_call(){
+				if (idle_should_enter_s2idle() || dev->rh_cpuidle_dev.forced_idle_latency_limit_ns) {
+				//进入深度睡眠模式，云场景虚机似乎不会走到这里
+				tick_nohz_idle_stop_tick();
+				call_cpuidle(drv, dev, next_state);
+				}  else {
+				//通常的idle模式，cpuidle-haltpoll 会走到这里
+				next_state = cpuidle_select(drv, dev, &stop_tick);
+				entered_state = call_cpuidle(drv, dev, next_state) {
+					cpuidle_enter_state - enter the state and update stats；
+					target_state->enter(dev, drv, index);
+					state->enter = poll_idle;
+					}
+				}
+			}
+		}
+}
 static int __cpuidle poll_idle(struct cpuidle_device *dev,
 			       struct cpuidle_driver *drv, int index)
 {
