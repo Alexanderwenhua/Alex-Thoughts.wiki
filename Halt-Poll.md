@@ -52,4 +52,4 @@ static inline int vcpu_block(struct kvm *kvm, struct kvm_vcpu *vcpu)
 	return 1;
 }
 ```
-##2. halt poll time shrink
+## 2. halt poll time shrink
