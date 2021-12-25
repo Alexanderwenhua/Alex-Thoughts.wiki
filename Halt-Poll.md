@@ -52,7 +52,7 @@ static inline int vcpu_block(struct kvm *kvm, struct kvm_vcpu *vcpu)
 	return 1;
 }
 ```
-## 2. halt poll time shrink
+## 2. haltpoll time interval adjust
 
 ```
 	if (!kvm_arch_no_poll(vcpu)) {
