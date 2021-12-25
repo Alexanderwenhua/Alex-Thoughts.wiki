@@ -3,7 +3,7 @@ vcpu_run {
 	for (;;) {
 		if (kvm_vcpu_running(vcpu)) {
 			r = vcpu_enter_guest(vcpu); 
-                        //For halt poll case, exit from non-root with reason EXIT_REASON_HLT, r=1;
+			//For halt poll case, exit from non-root with reason EXIT_REASON_HLT, r=1;
 		} else {
 			r = vcpu_block(kvm, vcpu);
 		}
