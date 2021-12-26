@@ -1,6 +1,6 @@
 1.Inject interrupt to a guest
 
-'''
+```
 //通常guest 处于root模式，由host完成中断注入
 static void vmx_inject_irq(struct kvm_vcpu *vcpu)
 {
@@ -23,4 +23,4 @@ static void vmx_inject_irq(struct kvm_vcpu *vcpu)
 	vmcs_write32(VM_ENTRY_INTR_INFO_FIELD, intr);
 	...
 }
-'''
+```
