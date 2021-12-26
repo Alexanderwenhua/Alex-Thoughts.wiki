@@ -1,7 +1,7 @@
 ## 1. Normally an Real interrupt will make a guest exit from non-root;
 guest exit -> handle_exit_irqoff -> vmx_handle_exit_irqoff -> handle_external_interrupt_irqoff -> **specific IRQ routine** -> May schedule ->return to guest exit code -> re-enter guest;
 
-**specific IRQ routine** may finish one io request for guest, io thread will be waked, through qemu/kvm code, host will inject irq to guest
+**specific IRQ routine** may finish one io request for guest, If such case, qemu io thread will be waked up, then through qemu/kvm code, host will inject irq to guest
 
 ## 2.Inject interrupt to a guest
 
