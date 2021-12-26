@@ -81,9 +81,9 @@ c) POSTED-INTERRUPT PROCESSING
 {
 | Bit Position(s)  | Name | Description |
 | ---------------- | ------------------ | ------------------ |
-| 255:0 | Posted-interrupt requests | One bit for each interrupt vector. There is a posted-interrupt request for a vector if
-the corresponding bit is 1 |
-
+| 255:0 | Posted-interrupt requests | One bit for each interrupt vector. There is a posted-interrupt request for a vector if the corresponding bit is 1 |
+| 256 | Outstanding notification | If this bit is set, there is a notification outstanding for one or more posted interrupts in bits 255:0 |
+| 511:257 | Reserved for software and other agents | These bits may be used by software and by other agents in the system |
 
 
 
