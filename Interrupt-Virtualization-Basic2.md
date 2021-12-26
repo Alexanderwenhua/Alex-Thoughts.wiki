@@ -1,4 +1,7 @@
 to be updated
-IO apic
-Lapic;
-PIT;
+
+## IO apic
+
+## Lapic;
+
+## PIT;
