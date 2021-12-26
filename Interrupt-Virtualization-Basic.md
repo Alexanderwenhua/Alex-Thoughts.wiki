@@ -83,3 +83,33 @@ c) POSTED-INTERRUPT PROCESSING
 | 255:0 | Posted-interrupt requests | One bit for each interrupt vector. There is a posted-interrupt request for a vector if the corresponding bit is 1 |
 | 256 | Outstanding notification | If this bit is set, there is a notification outstanding for one or more posted interrupts in bits 255:0 |
 | 511:257 | Reserved for software and other agents | These bits may be used by software and by other agents in the system |
+```
+/* Posted-Interrupt Descriptor */
+struct pi_desc {
+	u32 pir[8];     /* Posted interrupt requested */
+	union {
+		struct {
+				/* bit 256 - Outstanding Notification */
+			u16	on	: 1,
+				/* bit 257 - Suppress Notification */
+				sn	: 1,
+				/* bit 271:258 - Reserved */
+				rsvd_1	: 14;
+				/* bit 279:272 - Notification Vector */
+			u8	nv;
+				/* bit 287:280 - Reserved */
+			u8	rsvd_2;
+				/* bit 319:288 - Notification Destination */
+			u32	ndst;
+		};
+		u64 control;
+	};
+	u32 rsvd[6];
+} __aligned(64);
+```
+
+发送Post interrupt to one vcpu：
+1. 获得to_vmx(vcpu)->pi_desc 地址，也即是上述描述符地址；
+2. 更新描述符中对应向量的bit和Outstanding notification bit；
+3. 发送ipi到vcpu所在的物理cpu；
+4. Guest不退出，直接处理PI 中断
