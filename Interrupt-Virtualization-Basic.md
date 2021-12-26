@@ -54,8 +54,26 @@ d) GUEST interrupt IRQ routine
 
 Intel 实现了硬件加速的apic virtualization内容：
 
+VMCS {
+
+
+
+}
+
 a) 
 APIC-access page --- xAPIC  --- memory mapped area IA32_APIC_BASE MSR;
 guest access APIC-access page will cause vm-exit, host will emulate this action;
 
 b) virtual-APIC page  使能时，一些特定的APIC访问，并不会引起vm-exit， 硬件会将访问重定向于virtual-APIC page；
+*  Virtualizing Reads from the APIC-Access Page
+*  Virtualizing Writes to the APIC-Access Page
+   1. write content to virtual-APIC page
+   2. APIC-Write Emulation
+      { TPR virtualization
+        EOI virtualization
+        self-IPI virtualization
+        some other；
+      }
+   3. APIC-Write VM Exits if APIC-write emulation is not enough to complete the function；
+
+c) POSTED-INTERRUPT PROCESSING
