@@ -1,6 +1,7 @@
 to be updated
 
 ## PIT
+主要用于提供一个global tick的timer, one per VM
 ```
 struct kvm_pic {
 	spinlock_t lock;
