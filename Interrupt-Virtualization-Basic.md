@@ -55,9 +55,10 @@ d) GUEST interrupt IRQ routine
 Intel 实现了硬件加速的apic virtualization内容：
 
 VMCS {
-
-
-
+Virtual-APIC address
+APIC-access address
+Posted-interrupt notification vector
+Posted-interrupt descriptor address
 }
 
 a) 
@@ -77,3 +78,14 @@ b) virtual-APIC page  使能时，一些特定的APIC访问，并不会引起vm-
    3. APIC-Write VM Exits if APIC-write emulation is not enough to complete the function；
 
 c) POSTED-INTERRUPT PROCESSING
+{
+| Bit Position(s)  | Name | Description |
+| ---------------- | ------------------ | ------------------ |
+| 255:0 | Posted-interrupt requests | One bit for each interrupt vector. There is a posted-interrupt request for a vector if
+the corresponding bit is 1 |
+
+
+
+
+
+}
