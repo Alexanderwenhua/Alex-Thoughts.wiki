@@ -51,6 +51,7 @@ d) GUEST interrupt IRQ routine
 
 ## APIC vitrualization
 传统情况下，apic由x86 kvm模块模拟，也即lapic_in_kernel, lapic.c
+
 Intel 实现了硬件加速的apic virtualization内容：
 
 a) 
