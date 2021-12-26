@@ -37,7 +37,7 @@ self-IPI virtualization; and posted-interrupt processing.
 b) 
 ```
 IF “interrupt-window exiting” is 0 AND
-RVI[7:4] > VPPR[7:4] (see Section 29.1.1 for definition of VPPR)
+RVI[7:4] > VPPR[7:4]
 THEN recognize a pending virtual interrupt;
 ELSE
 do not recognize a pending virtual interrupt;
