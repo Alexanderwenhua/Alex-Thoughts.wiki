@@ -1,9 +1,5 @@
 to be updated
 
-## IO apic
-
-## Lapic;
-
 ## PIT;
 ```
 struct kvm_pic {
@@ -20,3 +16,25 @@ struct kvm_pic {
 	unsigned long irq_states[PIC_NUM_PINS];
 };
 ```
+
+## IO apic
+```
+struct kvm_ioapic {
+	u64 base_address;
+	u32 ioregsel;
+	u32 id;
+	u32 irr;
+	u32 pad;
+	union kvm_ioapic_redirect_entry redirtbl[IOAPIC_NUM_PINS];
+	unsigned long irq_states[IOAPIC_NUM_PINS];
+	struct kvm_io_device dev;
+	struct kvm *kvm;
+	void (*ack_notifier)(void *opaque, int irq);
+	spinlock_t lock;
+	struct rtc_status rtc_status;
+	struct delayed_work eoi_inject;
+	u32 irq_eoi[IOAPIC_NUM_PINS];
+	u32 irr_delivered;
+};
+```
+## Lapic;
