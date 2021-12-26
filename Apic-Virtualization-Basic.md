@@ -34,13 +34,15 @@ a) Evaluation of Pending Virtual Interrupts:
 VM entry; TPR virtualization; EOI virtualization;
 self-IPI virtualization; and posted-interrupt processing.
 
-b) IF “interrupt-window exiting” is 0 AND
+b) 
+```
+IF “interrupt-window exiting” is 0 AND
 RVI[7:4] > VPPR[7:4] (see Section 29.1.1 for definition of VPPR)
 THEN recognize a pending virtual interrupt;
 ELSE
 do not recognize a pending virtual interrupt;
 FI;
-
+```
 c) Interrupt is delivered at an instruction boundary when the
 following conditions all hold: (1) RFLAGS.IF = 1; (2) there is no blocking by STI; (3) there is no blocking by MOV
 SS or by POP SS; and (4) the “interrupt-window exiting” VM-execution control is 0.
