@@ -48,3 +48,12 @@ following conditions all hold: (1) RFLAGS.IF = 1; (2) there is no blocking by ST
 SS or by POP SS; and (4) the “interrupt-window exiting” VM-execution control is 0.
 
 d) GUEST interrupt IRQ routine
+
+## APIC vitrualization
+传统情况下，apic由x86 kvm模块模拟，也即lapic_in_kernel, lapic.c
+Intel 实现了硬件加速的apic virtualization内容：
+a) 
+APIC-access page --- xAPIC  --- memory mapped area IA32_APIC_BASE MSR;
+guest access APIC-access page will cause vm-exit, host will emulate this action;
+
+b) virtual-APIC page  使能时，一些特定的APIC访问，并不会引起vm-exit， 硬件会将访问重定向于virtual-APIC page；
