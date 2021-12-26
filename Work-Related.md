@@ -17,6 +17,8 @@ I have one ideal to change the world with my limited knowleage and technique ski
 
 * [Haltpoll](https://github.com/Alexanderwenhua/Alex-Thoughts/wiki/HaltPoll)
 
+* [Interrupt-Virtualization-Basic1](https://github.com/Alexanderwenhua/Alex-Thoughts/wiki/Interrupt-Virtualization-Basic1)
+
 * [ftrace和perf简介](https://github.com/Alexanderwenhua/Alex-Thoughts/blob/main/ftrace%E5%92%8Cperf%E7%AE%80%E4%BB%8B.pptx)
 
 * [Apic Virtualization：Fastpaths for most common exit-reasons](https://github.com/Alexanderwenhua/Alex-Thoughts/blob/main/Apic%20Virtualization%EF%BC%9AFastpaths%20for%20most%20common%20exit-reasons-v2.pdf)
