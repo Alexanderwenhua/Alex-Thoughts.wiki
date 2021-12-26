@@ -4,13 +4,13 @@ All docs I uploaded here are recentily written by myself as a record in the stud
 If any law issue，Please connect to me， I will modify this；
 
 # **Self-evaluation**
-I have been worked for 15 years，Always be in the frontline of coding and issue debugging as an engineer。
+I have been worked for 15 years，Always be in the frontline of coding and issue debugging as an kernel engineer。
 My focus is always technique and Code. 
 
 I am one straightforward and honest person, easy to deal with;
-I believe in and insist GOD exists， and I think I am partially one Christian；
+I believe in and insist GOD exists， and I think I am partially one Christian;
 
-I have one ideal to change the world with my limited knowleage and technique skill，I need a proper professional direction which be unanimous with my interest and meanwhile satisfy the company needs；and try to go towards it；
+I have one ideal to change the world with my limited knowleage and technique skill even it's far far away，I need a proper job and work content which is unanimous with my interest and meanwhile satisfy the company needs, and try to go towards it.
 
 # **Recent Study and Work Records**
 [Some Docs I think it's OK to be public]
