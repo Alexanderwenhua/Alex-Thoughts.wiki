@@ -1,6 +1,5 @@
 ## 1. Normally an Real interrupt will make a guest exit from non-root;
-
-
+guest exit -> handle_exit_irqoff -> vmx_handle_exit_irqoff -> handle_external_interrupt_irqoff -> specific IRQ routine -> May schedule ->return to guest exit code -> re-enter guest;
 
 ## 2.Inject interrupt to a guest
 
