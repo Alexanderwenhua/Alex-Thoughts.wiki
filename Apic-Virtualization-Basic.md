@@ -1,4 +1,8 @@
-1.Inject interrupt to a guest
+## 1. Normally an Real interrupt will make a guest exit from non-root;
+
+
+
+## 2.Inject interrupt to a guest
 
 ```
 //通常guest 处于root模式，由host完成中断注入
