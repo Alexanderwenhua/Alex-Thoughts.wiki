@@ -1,6 +1,6 @@
 to be updated
 
-## PIT;
+## PIT
 ```
 struct kvm_pic {
 	spinlock_t lock;
