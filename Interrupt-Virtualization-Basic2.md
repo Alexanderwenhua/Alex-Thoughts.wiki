@@ -60,3 +60,6 @@ struct kvm_irq_routing {
 	struct kvm_irq_routing_entry entries[0];
 };
 ```
+
+## Interrupt Windows exit
+[Interrupt Windows exit](http://hypervsir.blogspot.com/2015/04/what-how-and-why-on-interrupt-window-or.html)
