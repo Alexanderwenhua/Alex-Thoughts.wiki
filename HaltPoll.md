@@ -140,6 +140,7 @@ static int __cpuidle poll_idle(struct cpuidle_device *dev, struct cpuidle_driver
 ```
 
 guest haltpoll会关闭host halt poll
+```
 arch_haltpoll_enable {
 	如果host支持MSR_KVM_POLL_CONTROL；
 	wrmsrl(MSR_KVM_POLL_CONTROL, 0);  //vm-exit；
@@ -152,3 +153,4 @@ bool kvm_arch_no_poll(struct kvm_vcpu *vcpu)
 {
 	return (vcpu->arch.msr_kvm_poll_control & 1) == 0;
 }
+```
