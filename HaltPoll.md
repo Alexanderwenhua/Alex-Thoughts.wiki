@@ -145,7 +145,9 @@ arch_haltpoll_enable {
 	如果host支持MSR_KVM_POLL_CONTROL；
 	wrmsrl(MSR_KVM_POLL_CONTROL, 0);  //vm-exit；
 }
+```
 **root mode KVM**
+```
 kvm_set_msr_common{
 vcpu->arch.msr_kvm_poll_control = data;
 }
