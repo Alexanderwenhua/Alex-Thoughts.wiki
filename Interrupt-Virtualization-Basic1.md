@@ -112,4 +112,4 @@ struct pi_desc {
 1. 获得to_vmx(vcpu)->pi_desc 地址，也即是上述描述符地址；
 2. 更新描述符中对应向量的bit和Outstanding notification bit；
 3. 发送ipi到vcpu所在的物理cpu；
-4. Guest不退出，直接处理PI 中断
+4. Guest不退出，直接处理IPI 中断
