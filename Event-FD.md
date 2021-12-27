@@ -22,7 +22,9 @@ bool vp_notify(struct virtqueue *vq)
 }
 ```
 
-## KVM 部分 guest vm-exit with EXIT_REASON_IO_INSTRUCTION 或者 EXIT_REASON_EPT_MISCONFIG；
+## KVM 部分 
+
+guest vm-exit with EXIT_REASON_IO_INSTRUCTION 或者 EXIT_REASON_EPT_MISCONFIG；
 
 [EXIT_REASON_EPT_MISCONFIG]           = handle_ept_misconfig
 
