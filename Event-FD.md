@@ -8,7 +8,8 @@ struct eventfd_ctx {
 ```
 内核通过eventfd_signal将guest读写请求传递给qemu io进程；
 
-1. guest virtio 驱动
+## guest virtio 驱动
+
 guest写磁盘，最终会调用virtio-blk驱动，驱动将所有描述符准备好后（copy到指定共享内存？），会调用如下函数
 ```
 Guest use virtio blk driver raise one rd/wr request,  the guest call 
