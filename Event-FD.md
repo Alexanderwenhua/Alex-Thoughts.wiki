@@ -20,7 +20,7 @@ bool vp_notify(struct virtqueue *vq)
 	iowrite16(vq->index, (void __iomem *)vq->priv); ---This will be a specific address.
 	return true;
 }
-
+```
 guest vm-exit with EXIT_REASON_IO_INSTRUCTION 或者 EXIT_REASON_EPT_MISCONFIG；
 
 [EXIT_REASON_EPT_MISCONFIG]           = handle_ept_misconfig
