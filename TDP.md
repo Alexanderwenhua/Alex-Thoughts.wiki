@@ -3,13 +3,19 @@
 One vMMU per vCPU, responsible for presenting a standard x86 mmu to the guest, while translating guest physical addresses to host physical addresses;
 
 Guest generated events:
+
 • writes to control registers (especially cr3)
+
 • invlpg/invlpga instruction execution
+
 • access to missing or protected translations
 
 Host generated events:
+
 • changes in the gpa->hpa translation (either through gpa->hva changes or through hva->hpa changes)
+
 • memory pressure (the shrinker)
+
 
 ```
 // starting point
