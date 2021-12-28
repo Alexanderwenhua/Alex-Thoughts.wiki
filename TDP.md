@@ -54,3 +54,18 @@ vcpu_enter_guest -> kvm_mmu_reload {
 	}
 }
 ```
+### non-root ept
+
+似乎是懒惰模式，只有客户机访问的页未分配时，才建立；
+触发EPT VM-exit (EXIT_REASON_EPT_VIOLATION)，RET_PF_INVALID: the spte is invalid, let the real page fault path update it
+```
+handle_ept_violation -> kvm_mmu_page_fault -> kvm_mmu_do_page_fault
+->kvm_tdp_page_fault{
+	If(非根spte) {
+		分配物理页面 try_async_pf,__gfn_to_pfn_memslot,得到pfn；
+		建立spte，__direct_map->mmu_set_spte 
+	}
+}
+```
+建立页表后handle_ept_violation 返回RET_PF_FIXED；
+vcpu_run 重新进入guest
