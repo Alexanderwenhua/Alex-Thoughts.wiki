@@ -69,3 +69,12 @@ handle_ept_violation -> kvm_mmu_page_fault -> kvm_mmu_do_page_fault
 ```
 建立页表后handle_ept_violation 返回RET_PF_FIXED；
 vcpu_run 重新进入guest
+
+## 内存管理
+```
+static MemoryRegion *system_memory;
+static MemoryRegion *system_io;
+
+AddressSpace address_space_io;
+AddressSpace address_space_memory;
+```
