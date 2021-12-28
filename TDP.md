@@ -34,3 +34,23 @@ kvm_mmu_page{
 //role  --- ？
 }
 ```
+
+## 2.EPT 建立
+### root ept：
+```
+vcpu_enter_guest -> kvm_mmu_reload {
+    if（root_hpa已经初始化）
+         退出；
+   else
+         kvm_mmu_load（）{
+                     //分配根etp table(kvm_mmu_page)；
+		mmu_alloc_direct_roots->get_tdp_mmu_vcpu_root -->kvm_mmu_page
+		//初始化根etp table各个table entry；
+		kvm_mmu_sync_roots(vcpu);
+		//写vmcs EPT_POINTER
+		vmcs_write64(EPT_POINTER, eptp);
+		//写guest CR3
+		vmcs_writel(GUEST_CR3, guest_cr3);
+	}
+}
+```
