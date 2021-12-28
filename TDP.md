@@ -78,3 +78,11 @@ static MemoryRegion *system_io;
 AddressSpace address_space_io;
 AddressSpace address_space_memory;
 ```
+
+struct MemoryRegion{
+    Int128 size;
+    hwaddr addr;
+    const MemoryRegionOps *ops;
+    QTAILQ_HEAD(, MemoryRegion) subregions
+};
+
