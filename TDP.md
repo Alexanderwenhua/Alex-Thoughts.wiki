@@ -84,4 +84,7 @@ struct MemoryRegion{
     const MemoryRegionOps *ops;
     QTAILQ_HEAD(, MemoryRegion) subregions
 };
+
+kvm_vm_ioctl(s, KVM_SET_USER_MEMORY_REGION, &mem)(qemu) -->  kvm_set_memory_region(kernel);
+
 ```
