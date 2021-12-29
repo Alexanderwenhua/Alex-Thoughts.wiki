@@ -125,6 +125,17 @@ struct MemoryRegion {
     MemoryRegionIoeventfd *ioeventfds;
 };
 
-kvm_vm_ioctl(s, KVM_SET_USER_MEMORY_REGION, &mem)(qemu) -->  kvm_set_memory_region(kernel);xxxxxxxxxxxxx
+kvm_vm_ioctl(s, KVM_SET_USER_MEMORY_REGION, &mem)(qemu) -->  kvm_set_memory_region(kernel);
+
+struct kvm_memory_slot {
+	gfn_t base_gfn;
+	unsigned long npages;
+	unsigned long *dirty_bitmap;
+	struct kvm_arch_memory_slot arch;
+	unsigned long userspace_addr;
+	u32 flags;
+	short id;
+	u16 as_id;
+};
 
 ```
