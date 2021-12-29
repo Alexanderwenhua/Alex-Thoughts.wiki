@@ -71,6 +71,8 @@ handle_ept_violation -> kvm_mmu_page_fault -> kvm_mmu_do_page_fault
 vcpu_run 重新进入guest
 
 ## 内存管理
+[qemu 内存](http://xudaxian.fun/2020/09/03/QEMU%E5%86%85%E5%AD%98%E7%A9%BA%E9%97%B4%E8%99%9A%E6%8B%9F%E5%8C%96%E5%8F%8A%E5%86%85%E5%AD%98%E7%AE%A1%E7%90%86/)
+
 ```
 static MemoryRegion *system_memory;
 static MemoryRegion *system_io;
@@ -100,7 +102,6 @@ struct MemoryRegion{
     QTAILQ_HEAD(, MemoryRegion) subregions
 };
 
-[qemu 内存](http://xudaxian.fun/2020/09/03/QEMU%E5%86%85%E5%AD%98%E7%A9%BA%E9%97%B4%E8%99%9A%E6%8B%9F%E5%8C%96%E5%8F%8A%E5%86%85%E5%AD%98%E7%AE%A1%E7%90%86/)
 struct MemoryRegion {
     /* All fields are private - violators will be prosecuted */
     const MemoryRegionOps *ops;      // 回调函数集合
