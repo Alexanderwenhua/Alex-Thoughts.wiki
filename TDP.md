@@ -151,7 +151,9 @@ struct kvm_memory_slot {
 ```
 内存非预分配;
 qemu mmap,不分配实际内存
-kernel 会走之前的handle_ept_violation，然后kvm_tdp_page_fault ->__gfn_to_pfn_memslot 找到对应的slot，分配内存，建立映射表；
+kernel 会走之前的handle_ept_violation，然后kvm_tdp_page_fault ->__gfn_to_pfn_memslot->hva_to_pfn->hva_to_pfn_fast(fail)->hva_to_pfn_slow
+找到对应的slot，分配内存，建立映射表；
 
 内存预分配:
-
+qemu mmap,然后似乎会将内存置0，触发page falt，分配内存，其余流程和上述相同
+kernel 会走之前的handle_ept_violation，然后kvm_tdp_page_fault ->__gfn_to_pfn_memslot-->hva_to_pfn->hva_to_pfn_fast,返回
