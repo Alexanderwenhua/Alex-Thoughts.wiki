@@ -1,4 +1,5 @@
 ## 1.vMMU
+慢速路径，协助建立硬件ept快速路径
 
 One vMMU per vCPU, responsible for presenting a standard x86 mmu to the guest, while translating guest physical addresses to host physical addresses;
 
