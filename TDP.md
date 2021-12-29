@@ -127,6 +127,16 @@ struct MemoryRegion {
 
 kvm_vm_ioctl(s, KVM_SET_USER_MEMORY_REGION, &mem)(qemu) -->  kvm_set_memory_region(kernel);
 
+
+kvm -> kvm_memslots {  //starting point
+	u64 generation;
+	/* The mapping table from slot id to the index in memslots[]. */
+	short id_to_index[KVM_MEM_SLOTS_NUM];
+	atomic_t lru_slot;
+	int used_slots;
+	struct kvm_memory_slot memslots[]; max512
+};
+
 struct kvm_memory_slot {
 	gfn_t base_gfn;    --- guest Frame Number
 	unsigned long npages;  --- size；
@@ -134,7 +144,7 @@ struct kvm_memory_slot {
 	struct kvm_arch_memory_slot arch;
 	unsigned long userspace_addr;  --- host virtual address
 	u32 flags;
-	short id; //槽位号，最大512
+	short id; //槽位号，最大511
 	u16 as_id; //address space id， qemu主要有两个，一个mem，一个io
 };
 
