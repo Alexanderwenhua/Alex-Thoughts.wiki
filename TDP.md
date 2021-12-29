@@ -75,6 +75,21 @@ vcpu_run 重新进入guest
 static MemoryRegion *system_memory;
 static MemoryRegion *system_io;
 
+struct AddressSpace {
+    /* private: */
+    struct rcu_head rcu;
+    char *name;
+    MemoryRegion *root; ---指向system_memory 或者system_io,树状内存区域管理，主要用于qemu层
+
+    /* Accessed via RCU.  */
+    struct FlatView *current_map;  --> 平坦内存管理，主要用和内核沟通
+
+    int ioeventfd_nb;
+    struct MemoryRegionIoeventfd *ioeventfds;
+    QTAILQ_HEAD(, MemoryListener) listeners;
+    QTAILQ_ENTRY(AddressSpace) address_spaces_link;
+};
+
 AddressSpace address_space_io;
 AddressSpace address_space_memory;
 
