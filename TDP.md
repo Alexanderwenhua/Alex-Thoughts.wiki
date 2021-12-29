@@ -134,8 +134,8 @@ struct kvm_memory_slot {
 	struct kvm_arch_memory_slot arch;
 	unsigned long userspace_addr;  --- host virtual address
 	u32 flags;
-	short id;
-	u16 as_id;
+	short id; //槽位号，最大512
+	u16 as_id; //address space id， qemu主要有两个，一个mem，一个io
 };
 
 ```
