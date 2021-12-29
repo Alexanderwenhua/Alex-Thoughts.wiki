@@ -128,7 +128,7 @@ struct MemoryRegion {
 kvm_vm_ioctl(s, KVM_SET_USER_MEMORY_REGION, &mem)(qemu) -->  kvm_set_memory_region(kernel);
 
 
-kvm -> kvm_memslots {  //starting point
+per-VM -> kvm -> kvm_memslots {  //starting point
 	u64 generation;
 	/* The mapping table from slot id to the index in memslots[]. */
 	short id_to_index[KVM_MEM_SLOTS_NUM];
