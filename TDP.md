@@ -128,11 +128,11 @@ struct MemoryRegion {
 kvm_vm_ioctl(s, KVM_SET_USER_MEMORY_REGION, &mem)(qemu) -->  kvm_set_memory_region(kernel);
 
 struct kvm_memory_slot {
-	gfn_t base_gfn;
-	unsigned long npages;
+	gfn_t base_gfn;    --- guest Frame Number
+	unsigned long npages;  --- size；
 	unsigned long *dirty_bitmap;
 	struct kvm_arch_memory_slot arch;
-	unsigned long userspace_addr;
+	unsigned long userspace_addr;  --- host virtual address
 	u32 flags;
 	short id;
 	u16 as_id;
