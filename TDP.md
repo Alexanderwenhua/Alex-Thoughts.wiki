@@ -100,6 +100,37 @@ struct MemoryRegion{
     QTAILQ_HEAD(, MemoryRegion) subregions
 };
 
-kvm_vm_ioctl(s, KVM_SET_USER_MEMORY_REGION, &mem)(qemu) -->  kvm_set_memory_region(kernel);
+[qemu 内存](http://xudaxian.fun/2020/09/03/QEMU%E5%86%85%E5%AD%98%E7%A9%BA%E9%97%B4%E8%99%9A%E6%8B%9F%E5%8C%96%E5%8F%8A%E5%86%85%E5%AD%98%E7%AE%A1%E7%90%86/)
+struct MemoryRegion {
+    /* All fields are private - violators will be prosecuted */
+    const MemoryRegionOps *ops;      // 回调函数集合
+    void *opaque;
+    MemoryRegion *parent;            // 父 MemoryRegion 指针
+    Int128 size;                     // 该区域内存的大小
+    target_phys_addr_t addr;         // 在 Address Space 中的地址，即 HVA
+    void (*destructor)(MemoryRegion *mr);
+    ram_addr_t ram_addr;             // MemoryRegion 的起始地址，即 GPA
+    bool subpage;
+    bool terminates;
+    bool readable;
+    bool ram;                        // 是否表示 RAM（有不同类型的MemoryRegion）
+    bool readonly; /* For RAM regions */
+    bool enabled;                    // 是否已经通知 KVM 使用这段内存
+    bool rom_device;
+    bool warning_printed; /* For reservations */
+    MemoryRegion *alias;             // 是否为 MemoryRegion alias（某个MemoryRegion的别名，指向某个实体MemoryRegion）
+    target_phys_addr_t alias_offset; // 若为 alias，在原实体 MemoryRegion 中的 offset
+    unsigned priority;
+    bool may_overlap;
+    QTAILQ_HEAD(subregions, MemoryRegion) subregions; // 子区域链表头
+    QTAILQ_ENTRY(MemoryRegion) subregions_link;       // 子区域链表节点
+    QTAILQ_HEAD(coalesced_ranges, CoalescedMemoryRange) coalesced;
+    const char *name;       // MemoryRegion 的名字，调试时使用
+    uint8_t dirty_log_mask; // 表示哪一种 dirty map 被使用，共分三种
+    unsigned ioeventfd_nb;
+    MemoryRegionIoeventfd *ioeventfds;
+};
+
+kvm_vm_ioctl(s, KVM_SET_USER_MEMORY_REGION, &mem)(qemu) -->  kvm_set_memory_region(kernel);xxxxxxxxxxxxx
 
 ```
