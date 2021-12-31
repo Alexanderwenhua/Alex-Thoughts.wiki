@@ -53,14 +53,14 @@ d) GUEST interrupt IRQ routine
 传统情况下，apic由x86 kvm模块模拟，也即lapic_in_kernel, lapic.c
 
 Intel 实现了硬件加速的apic virtualization内容：
-
+```
 VMCS {
 Virtual-APIC address
 APIC-access address
 Posted-interrupt notification vector
 Posted-interrupt descriptor address
 }
-
+```
 a) 
 APIC-access page --- xAPIC  --- memory mapped area IA32_APIC_BASE MSR;
 guest access APIC-access page will cause vm-exit, host will emulate this action;
