@@ -136,6 +136,7 @@ struct zone {
 } ____cacheline_internodealigned_in_smp;
 
 ```
+```
 enum migratetype {
 	MIGRATE_UNMOVABLE, //kernel内存
 	MIGRATE_MOVABLE, //用户内存
