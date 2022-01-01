@@ -71,7 +71,7 @@ typedef struct pglist_data {
         .....
 } pg_data_t;
 
-Node 0 have more zone normally;
+Node 0 have more zone normally,PCH is usually attach to node 0；
 {
     Zone DMA: first 16MB/24bit for I/O
     Zone DMA32: 4GB I/O
