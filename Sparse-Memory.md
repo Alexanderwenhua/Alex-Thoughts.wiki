@@ -33,3 +33,7 @@ struct mem_section {
         //section可以找到struct page数组起始地址，通过pfn-start_pfn可以得到对应的page；
 	__section_mem_map_addr(__sec) + __pfn;		\
 })
+```
+
+struct page --- unsigned long flags; 64bit flags
+/* Page flags: | [SECTION] | [NODE] | ZONE | [LAST_CPUPID] | ... | FLAGS | */
