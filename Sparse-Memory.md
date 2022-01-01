@@ -134,3 +134,18 @@ struct zone {
 	spinlock_t		lock;
         ......
 } ____cacheline_internodealigned_in_smp;
+
+```
+enum migratetype {
+	MIGRATE_UNMOVABLE, //kernel内存
+	MIGRATE_MOVABLE, //用户内存
+	MIGRATE_RECLAIMABLE, //page cache
+	MIGRATE_PCPTYPES,	/* the number of types on the pcp lists */
+	MIGRATE_HIGHATOMIC = MIGRATE_PCPTYPES,
+	MIGRATE_TYPES
+};
+struct free_area {
+	struct list_head	free_list[MIGRATE_TYPES];
+	unsigned long		nr_free;
+};
+```
