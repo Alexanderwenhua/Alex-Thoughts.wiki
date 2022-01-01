@@ -149,4 +149,18 @@ struct free_area {
 	struct list_head	free_list[MIGRATE_TYPES];
 	unsigned long		nr_free;
 };
+
+/* Fields and list protected by pagesets local_lock in page_alloc.c */
+struct per_cpu_pages {
+	int count;		/* number of pages in the list */
+	int high;		/* high watermark, emptying needed */
+	int batch;		/* chunk size for buddy add/remove */
+	short free_factor;	/* batch scaling factor during free */
+	short expire;		/* When 0, remote pagesets are drained */
+
+	/* Lists of pages, one per migrate type stored on the pcp-lists */
+        /* MIGRATE_PCPTYPES * (PAGE_ALLOC_COSTLY_ORDER + 1 + NR_PCP_THP) */
+	struct list_head lists[NR_PCP_LISTS];  
+};
+
 ```
