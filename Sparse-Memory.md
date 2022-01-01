@@ -45,3 +45,39 @@ struct page size(max):
 对于一个512G内存的服务器，struct page 约为：8G;
 这段内存在系统初始化阶段分配，不受buddy管理
 ```
+```
+One pglist_data per Numa
+typedef struct pglist_data {
+
+	struct zone node_zones[MAX_NR_ZONES];
+
+	struct zonelist node_zonelists[MAX_ZONELISTS];
+
+	int nr_zones; /* number of populated zones in this node */
+
+	unsigned long node_start_pfn;
+	unsigned long node_present_pages; /* total number of physical pages */
+	unsigned long node_spanned_pages; /* total size of physical page
+					     range, including holes */
+	int node_id;
+	wait_queue_head_t kswapd_wait;
+	wait_queue_head_t pfmemalloc_wait;
+	struct task_struct *kswapd;	/* Protected by
+					   mem_hotplug_begin/end() */
+	int kswapd_order;
+	enum zone_type kswapd_highest_zoneidx;
+
+	int kswapd_failures;		/* Number of 'reclaimed == 0' runs */
+        .....
+} pg_data_t;
+
+Node 0 have more zone normally;
+{
+    Zone DMA: first 16MB/24bit for I/O
+    Zone DMA32: 4GB I/O
+    Zone Normal: all further memory
+}
+Node 1, 2, 3 have just one zone usually;
+{
+    Zone Normal: all further memory
+}
