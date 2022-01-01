@@ -1,0 +1,35 @@
+```
+struct mem_section {
+	/*
+	 * This is, logically, a pointer to an array of struct
+	 * pages.  However, it is stored with some other magic.
+	 * (see sparse.c::sparse_init_one_section())
+	 *
+	 * Additionally during early boot we encode node id of
+	 * the location of the section here to guide allocation.
+	 * (see sparse.c::memory_present())
+	 *
+	 * Making it a UL at least makes someone do a cast
+	 * before using it wrong.
+	 */
+	unsigned long section_mem_map;
+
+	struct mem_section_usage *usage;
+        ......
+};
+
+#define __page_to_pfn(pg)					\
+({	const struct page *__pg = (pg);				\
+        //page flags里面包含的section index信息，提取出来
+	int __sec = page_to_section(__pg);			\
+        //通过section index，在mem_section数组找到对应的section，通过（pg - start_page + start pfn）的到pfn
+	(unsigned long)(__pg - __section_mem_map_addr(__nr_to_section(__sec)));	\
+})
+
+#define __pfn_to_page(pfn)				\
+({	unsigned long __pfn = (pfn);			\
+        //pfn的高位包含了section的index，通过index，可以从mem_section数组找到section指针；
+	struct mem_section *__sec = __pfn_to_section(__pfn);	\
+        //section可以找到struct page数组起始地址，通过pfn-start_pfn可以得到对应的page；
+	__section_mem_map_addr(__sec) + __pfn;		\
+})
