@@ -34,6 +34,13 @@ struct mem_section {
 	__section_mem_map_addr(__sec) + __pfn;		\
 })
 ```
-
+```
 struct page --- unsigned long flags; 64bit flags
 /* Page flags: | [SECTION] | [NODE] | ZONE | [LAST_CPUPID] | ... | FLAGS | */
+
+struct page size(max):
+8 + 40 + 4 + 4 + 8 + 8 + 8 + 4  = 64 bytes
+64/4096 = 1.56%
+
+
+```
