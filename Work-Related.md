@@ -52,7 +52,7 @@ I have one ideal to change the world with my limited knowleage and technique ski
 
 * CN106844177A    [Linux日志管理方法、装置和系统](https://patents.google.com/patent/CN106844177A/zh?inventor=%E5%B9%BA%E7%88%B1%E5%88%A9&oq=%E5%B9%BA%E7%88%B1%E5%88%A9)
 
-* [日志的访问方法、装置及服务器 ](http://www.soopat.com/Patent/202111161917)
+* [一种日志的访问方法、装置及服务器 ](http://www.soopat.com/Patent/202111161917)
 
 * [一种PCIe设备功能切换技术](http://www.soopat.com/Patent/202111163076)
 
