@@ -98,3 +98,47 @@ page_cache_async_readahead(); will go into file system specific detail;
         );
 }
 ```
+
+## 6. Block IO layer
+```
+//Make bio into a request, and add to the request_queue, also into the elavator
+generic_make_request{
+	struct request_queue *q = bio->bi_disk->queue;
+	blk_qc_t ret = BLK_QC_T_NONE;
+	//q->make_request_fn if not null， driver has asked to by pass general elavator process and it will be per device driver specific;
+	if (!q->make_request_fn)
+		return blk_mq_make_request(q, bio);
+	ret = q->make_request_fn(q, bio);
+	blk_queue_exit(q);
+	return ret;
+}
+
+blk_mq_make_request(q, bio){
+Plug：
+     Bio to request；
+     Add to task->plug; //蓄流
+}
+
+Schdule{
+	sched_submit_work(tsk); --->  unplug， 泄流
+	do {
+		preempt_disable();
+		__schedule(false);
+		sched_preempt_enable_no_resched();
+	} while (need_resched());
+	sched_update_worker(tsk);
+}
+
+unplug--->blk_mq_sched_insert_requests{
+     Insert request to elavator list;
+     //run queue
+     blk_mq_run_hw_queue{
+         __blk_mq_run_hw_queue--> run or schedule to run hwqueue{
+              pop entry from elavator list;
+              //add to hw buffer list;
+              request_queue->blk_mq_ops;
+         }
+     }
+}
+```
+
