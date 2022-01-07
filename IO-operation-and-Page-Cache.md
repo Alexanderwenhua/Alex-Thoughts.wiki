@@ -145,8 +145,95 @@ unplug--->blk_mq_sched_insert_requests{
 ## 7. software request queue maaping to nvme hw queue;
 
 struct blk_mq_ctx代表每个CPU独有的软件队列
+```
+struct blk_mq_ctx {
+	struct {
+		spinlock_t		lock;
+		struct list_head	rq_lists[HCTX_MAX_TYPES];
+	} ____cacheline_aligned_in_smp;
+	unsigned int		cpu;
+	unsigned short		index_hw[HCTX_MAX_TYPES];
+	struct request_queue	*queue;
+} ____cacheline_aligned_in_smp;
+```
+struct blk_mq_hw_ctx代表硬件队列
+```
+/**
+ * struct blk_mq_hw_ctx - State for a hardware queue facing the hardware block device
+ */
+struct blk_mq_hw_ctx {
+	struct {
+		spinlock_t		lock;
+		struct list_head	dispatch;
+		unsigned long		state;		/* BLK_MQ_S_* flags */
+	} ____cacheline_aligned_in_smp;
 
-struct blk_mq_hw_ctx代表硬件队列，块设备至少有一个
+	struct delayed_work	run_work;
+	cpumask_var_t		cpumask;
+	int			next_cpu;
+	int			next_cpu_batch;
+
+	unsigned long		flags;		/* BLK_MQ_F_* flags */
+
+	void			*sched_data;
+	struct request_queue	*queue;
+	struct blk_flush_queue	*fq;
+
+	void			*driver_data;
+
+	struct sbitmap		ctx_map;
+
+	struct blk_mq_ctx	*dispatch_from;
+	unsigned int		dispatch_busy;
+
+	unsigned short		type;
+	unsigned short		nr_ctx;
+	struct blk_mq_ctx	**ctxs;
+
+	spinlock_t		dispatch_wait_lock;
+	wait_queue_entry_t	dispatch_wait;
+	atomic_t		wait_index;
+
+	struct blk_mq_tags	*tags;
+	struct blk_mq_tags	*sched_tags;
+
+	unsigned long		queued;
+	unsigned long		run;
+#define BLK_MQ_MAX_DISPATCH_ORDER	7
+	unsigned long		dispatched[BLK_MQ_MAX_DISPATCH_ORDER];
+
+	unsigned int		numa_node;
+	unsigned int		queue_num;
+
+	atomic_t		nr_active;
+	RH_KABI_DEPRECATE(unsigned int,	nr_expired)
+
+	struct hlist_node	cpuhp_dead;
+	struct kobject		kobj;
+
+	unsigned long		poll_considered;
+	unsigned long		poll_invoked;
+	unsigned long		poll_success;
+
+#ifdef CONFIG_BLK_DEBUG_FS
+	struct dentry		*debugfs_dir;
+	struct dentry		*sched_debugfs_dir;
+#endif
+
+	RH_KABI_USE(1, 2, struct list_head hctx_list)
+
+	/** @cpuhp_online: List to store request if CPU is going to die */
+	RH_KABI_USE(3, 4, struct hlist_node	cpuhp_online)
+
+	RH_KABI_RESERVE(5)
+
+	RH_KABI_RESERVE(6)
+	RH_KABI_RESERVE(7)
+	RH_KABI_RESERVE(8)
+
+	/* Must be the last member - see also blk_mq_hw_ctx_size(). */
+	struct srcu_struct	srcu[0];
+};
 
 struct blk_mq_tag每个硬件队列结构struct blk_mq_hw_ctx对应一个
 
