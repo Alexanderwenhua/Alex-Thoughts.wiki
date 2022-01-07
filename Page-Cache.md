@@ -1,0 +1,99 @@
+1.call stack
+```
+read->syscall->ksys_read(unsigned int fd, char __user *buf, size_t count)
+```
+2. fd --- file struct
+```
+{
+task_struct{
+      ->files ->fdtable *fdt
+    }
+}
+
+/*
+ * Open file table structure
+ */
+struct files_struct {
+	struct fdtable __rcu *fdt;
+	struct fdtable fdtab;
+	struct file __rcu * fd_array[NR_OPEN_DEFAULT];
+};
+
+struct fdtable {
+	unsigned int max_fds;
+	struct file __rcu **fd;      /* current fd array */
+	unsigned long *close_on_exec;
+	unsigned long *open_fds;
+	unsigned long *full_fds_bits;
+	struct rcu_head rcu;
+};
+```
+3. vfs: vfs_read->__vfs_read
+```
+__vfs_read  --- > f_op->read_iter-->new_sync_read
+
+struct iovec
+{
+	void __user *iov_base;	/* BSD uses caddr_t (1003.1g requires void *) */
+	__kernel_size_t iov_len; /* Must be size_t (1003.1g) */
+};
+iov_iter 最初主要用于描述一次IO流程中用户空间的处理进度，以*iov保存用户空间的内存地址，iov_offset和count记录当前处理进度，这两个参数会随IO的进行会不断变化
+
+struct kiocb {
+	struct file		*ki_filp;
+	loff_t			ki_pos;
+	void (*ki_complete)(struct kiocb *iocb, long ret, long ret2);
+};
+kiocb 中主要保存了一个file结构，以及记录读写偏移，相当于描述了一次IO中文件侧的处理进度
+
+new_sync_read(struct file *filp, char __user *buf, size_t len, loff_t *ppos)
+{
+    file->f_op->read_iter(kio, iter);
+}
+```
+3. File system specific to generic page cache:
+```
+const struct file_operations ext4_file_operations = {
+	.llseek		= ext4_llseek,
+	.read_iter	= ext4_file_read_iter,
+	.write_iter	= ext4_file_write_iter,
+	...
+}
+
+static ssize_t ext4_file_read_iter(struct kiocb *iocb, struct iov_iter *to)
+{
+	return generic_file_read_iter(iocb, to) ---> generic_file_buffered_read() (page cache)
+}
+```
+
+
+generic_file_buffered_read
+{
+     	struct file *filp = iocb->ki_filp;
+	struct address_space *mapping = filp->f_mapping;
+	struct inode *inode = mapping->host;
+First:
+        find_get_page --- page cache radix tree
+        { 1. Find page,
+          2. No page, allocate one
+        }
+Second:
+        page_cache_async_readahead();
+        wait page up to date;
+        copy_page_to_iter
+        return;
+}
+
+page_cache_async_readahead(); will go into file system specific detail;
+{
+    ondemand_readahead{
+        __do_page_cache_readahead(){
+                 read_pages--->   mapping->a_ops->readpages{
+		//for ext4;
+		ext4_readpage --> ext4_mpage_readpages{
+			Submit_bio -> generic_make_request
+			}
+		}
+        );
+}
+```
