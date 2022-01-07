@@ -143,3 +143,8 @@ unplug--->blk_mq_sched_insert_requests{
 ```
 
 ## 7. software request queue maaping to nvme hw queue;
+struct blk_mq_ctx代表每个CPU独有的软件队列
+struct blk_mq_hw_ctx代表硬件队列，块设备至少有一个
+struct blk_mq_tag每个硬件队列结构struct blk_mq_hw_ctx对应一个
+struct blk_mq_tag主要是管理struct request的分配
+struct blk_mq_tag_set包含了块设备的硬件配置信息，比如支持的硬件队列数nr_hw_queues、队列深度queue_depth等，在块设备驱动初始化时多处使用blk_mq_tag_set初始化其他成员
