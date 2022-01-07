@@ -142,3 +142,4 @@ unplug--->blk_mq_sched_insert_requests{
 }
 ```
 
+## 7. software request queue maaping to nvme hw queue;
