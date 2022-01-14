@@ -10,8 +10,6 @@ My focus is always technique and Code.
 I am one straightforward and honest person, easy to deal with;
 I believe in and insist GOD exists， and I think I am partially one Christian;
 
-I have one ideal to change the world with my limited knowleage and technique skill even it's far far away，I need a proper job and work content which is unanimous with my interest and meanwhile satisfy the company needs, and try to go towards it.
-
 # **Patches(include unmerged)and Mailist**
 
 * [Mailist contents](https://lore.kernel.org/all/?q=yaoaili)
