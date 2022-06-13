@@ -8,7 +8,6 @@ I have been worked for 15 years，Always be in the frontline of coding and issue
 My focus is always technique and Code. 
 
 I am one straightforward and honest person, easy to deal with;
-I believe in and insist GOD exists， and I think I am partially one Christian;
 
 # **Patches(include unmerged)and Mailist**
 
