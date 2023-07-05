@@ -1,8 +1,3 @@
-# **Declaration**
-
-All docs I uploaded here are recentily written by myself as a record in the study and work， All materials and conclusions listed here are from open materials，open source code，upstream mailist, I think it can be public， and some real data is deleted；
-If any law issue，Please connect to me， I will modify this；
-
 # **Self-evaluation**
 Rich experience in Linux kernel development, love code & technique and always focus on them, deep 
 understand kernel insight, clear logic, fast and accurate problem analysis and judgment, and good 
