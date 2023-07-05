@@ -12,8 +12,6 @@ I am one straightforward and honest person, easy to deal with;
 
 # **Patches(include unmerged)and Mailist**
 
-* [Mailist contents](https://lore.kernel.org/all/?q=yaoaili)
-
 1. [Fix incorrect compound page flags store](https://patchwork.kernel.org/project/linux-mm/patch/de0ad1d3c5ce4bb8820e93a1c6b5aa82@kingsoft.com/)
 
 2. [ACPI, APEI, Fix incorrect return value of apei_map_generic_address](https://patchwork.kernel.org/project/linux-acpi/patch/20201102023332.7638-1-yaoaili126@163.com/)
