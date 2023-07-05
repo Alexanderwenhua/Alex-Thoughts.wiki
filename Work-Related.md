@@ -4,8 +4,9 @@ All docs I uploaded here are recentily written by myself as a record in the stud
 If any law issue，Please connect to me， I will modify this；
 
 # **Self-evaluation**
-I have been worked for 15 years，Always be in the frontline of coding and issue debugging as an kernel engineer。
-My focus is always technique and Code. 
+Rich experience in Linux kernel development, love code & technique and always focus on them, deep 
+understand kernel insight, clear logic, fast and accurate problem analysis and judgment, and good 
+technical foresight. 
 
 I am one straightforward and honest person, easy to deal with;
 
