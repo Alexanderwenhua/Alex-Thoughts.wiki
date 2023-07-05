@@ -55,7 +55,6 @@ I am one straightforward and honest person, easy to deal with;
 * [一种服务器上带外通过USB访问带内日志的技术](http://www.soopat.com/Patent/202111161921)
 
 # **Recent Study and Work Records**
-[Some Docs I think it's OK to be public]
 
 * [Haltpoll](https://github.com/Alexanderwenhua/Alex-Thoughts/wiki/HaltPoll)
 
