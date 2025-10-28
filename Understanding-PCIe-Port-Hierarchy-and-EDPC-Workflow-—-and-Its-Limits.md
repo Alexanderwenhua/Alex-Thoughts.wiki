@@ -125,6 +125,7 @@ Even with EDPC, there are failure cases no software can survive.
 ⚠️ 1. In-Flight I/O Window
 There’s always a microsecond-scale gap between the error and containment.
 A CPU or DMA transaction may still be active; if it targets a now-dead BAR, the Root Complex returns 0xFFFFFFFF or triggers a machine check.
+
 ⚠️ 2. Unchecked MMIO Reads
 Most drivers do not validate every readl() value.
 A single 0xFFFFFFFF can cause:
@@ -134,10 +135,13 @@ count = 0xffffffff;          // overrun
 ptr = base + 0xffffffff;     // invalid pointer
 ```
 → kernel panic before DPC recovery even runs.
+
 ⚠️ 3. Driver Non-Compliance
 Legacy drivers without pci_error_handlers callbacks will keep touching MMIO → guaranteed crash.
+
 ⚠️ 4. Firmware/ACPI Routing Bugs
 If BIOS misroutes the DPC MSI or marks errors as fatal non-recoverable, Linux never sees the interrupt.
+
 ⚠️ 5. DMA Corruption Window
 In-flight DMA may complete incorrectly before isolation; the IOMMU can’t always protect memory in time.
 
@@ -151,7 +155,7 @@ In-flight DMA may complete incorrectly before isolation; the IOMMU can’t alway
 
 These don’t make errors disappear — they make them survivable.
 
-8. Key Takeaways
+## 8. Key Takeaways
 Every Downstream Port owns its own port bus and error-handling logic.
 DPC isolates hardware faults; EDPC merges containment, AER, and Hot-plug into one unified path.
 
@@ -162,7 +166,7 @@ DPC IRQ → freeze bus → driver .error_detected()
 ```
 Limit: if CPU or DMA is mid-access when the link drops, bad data or machine checks can crash the kernel before recovery starts.
 
-9. Closing Thought
+## 9. Closing Thought
 EDPC is the best cooperation PCIe has ever offered between hardware and software for RAS —
 but it isn’t magic.
 It protects the fabric, not your in-flight instruction.
