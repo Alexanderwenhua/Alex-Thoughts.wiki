@@ -1,4 +1,4 @@
-# 🧩 Understanding PCIe Port Hierarchy and EDPC Workflow — and Its Limits
+# 🧩 Understanding PCIe Port Hierarchy and EDPC Workflow
 
 
 ---
