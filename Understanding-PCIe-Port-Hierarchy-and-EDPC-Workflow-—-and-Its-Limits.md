@@ -1,4 +1,4 @@
-## ### 1. The PCIe Port Hierarchy in a Nutshell
+## 1. The PCIe Port Hierarchy in a Nutshell
 A modern x86 server’s PCIe topology is a tree of ports and buses:
 Root Complex
  ├── Root Port (Bus 00)
@@ -17,7 +17,7 @@ The bus hierarchy is reflected directly in Linux under /sys/bus/pci/devices — 
 Key point:
 Every Downstream Port is a small “bus controller.” It can generate interrupts, own AER/DPC/Hot-plug services, and isolate failures within its subordinate hierarchy.
 
-## ### 2. DPC: Downstream Port Containment (Base Mechanism)
+## 2. DPC: Downstream Port Containment (Base Mechanism)
 DPC is PCI Express’s hardware-level “circuit breaker.”
 When a Fatal Uncorrectable error occurs below a port:
 The port’s AER logic logs the event (Uncorrectable Error Status).
@@ -27,7 +27,7 @@ The port raises a DPC MSI/MSI-X interrupt to software.
 Linux’s DPC driver handles it and launches recovery.
 DPC isolates the failing device in hardware, so bad TLPs can’t poison the fabric.
 
-## ## 3. EDPC: Enhanced Downstream Port Containment
+## 3. EDPC: Enhanced Downstream Port Containment
 ### 3.1 What EDPC Adds
 EDPC is an extension introduced after PCIe r5.0 to fix gaps in DPC + Hot-plug interaction.
 It integrates:
@@ -59,7 +59,7 @@ If not → pciehp is notified → clean removal.
 
 So EDPC merges DPC + AER + Hotplug into one unified containment and recovery pipeline
 
-4. Cooperation of Services in Linux
+## 4. Cooperation of Services in Linux
 | Service | Role | Interrupt | Typical Kernel Driver|
 | --      | --   | --        | -- |
 | AER | Detects & logs errors | ERR_FATAL | drivers/pci/pcie/aer.c |
@@ -109,30 +109,27 @@ Legacy drivers without pci_error_handlers callbacks will keep accessing dead MMI
 If BIOS mis-routes DPC MSI or marks errors as fatal non-recoverable, Linux never sees the interrupt → no recovery attempt.5. DMA Corruption Window
 If the device was performing DMA as the link collapsed, stale or corrupted writes can still reach host memory before isolation.
 
-7. How Enterprise Platforms Mitigate This</h2>
+7. How Enterprise Platforms Mitigate This
 | Mechanism | Description |
 |--         | --          |
 | EDPC + Firmware-first AER (ACPI HEST/APEI) | Firmware handles containment before OS, preventing MCEs.|
 | IOMMU Isolation | Blocks rogue DMA after link failure.|
 | MCE Demotion | Treats UR/CA completions as non-fatal.|
 | Certified AER-aware Drivers | All data-center drivers must implement error callbacks.|
-
 These don’t make errors disappear — they make them survivable.
-Key Takeaways
+
+## 8. Key Takeaways
 Every Downstream Port owns its own port bus and error-handling logic.
 DPC isolates hardware faults; EDPC integrates containment, AER, and Hot-plug into one coherent pipeline.
 Linux recovery sequence:
 DPC IRQ → freeze bus → driver .error_detected()
          → link retrain → driver .slot_reset()/.resume()
-
 Limit: if CPU or DMA is mid-access when the link drops, bad data or machine checks can crash the kernel before recovery starts.
 
 ## 9. Closing Thought
-
 EDPC is the best hardware–software cooperation PCI Express has ever offered for RAS, but it isn’t magic.
 It protects the fabric, not your in-flight instructions.
 True reliability still depends on:
-
 drivers that respect pci_channel_offline(),
 platforms that route errors correctly, and
 firmware that isolates faults before they hit the CPU.
