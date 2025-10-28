@@ -1,5 +1,6 @@
 ## 1. The PCIe Port Hierarchy in a Nutshell
 A modern x86 server’s PCIe topology is a tree of ports and buses:
+
 Root Complex
  ├── Root Port (Bus 00)
  │     ├── Downstream Port (Bus 01)
